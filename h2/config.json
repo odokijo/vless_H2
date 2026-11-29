@@ -1,0 +1,50 @@
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 10001,
+      "protocol": "vless",
+      "settings": { "clients": [], "decryption": "none" },
+      "streamSettings": { "network": "ws", "wsSettings": { "path": "/vless" } }
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10002,
+      "protocol": "vless",
+      "settings": { "clients": [], "decryption": "none" },
+      "streamSettings": { "network": "httpupgrade", "httpupgradeSettings": { "path": "/vless-httpup" } }
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10003,
+      "protocol": "vmess",
+      "settings": { "clients": [] },
+      "streamSettings": { "network": "ws", "wsSettings": { "path": "/vmess" } }
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10004,
+      "protocol": "vmess",
+      "settings": { "clients": [] },
+      "streamSettings": { "network": "httpupgrade", "httpupgradeSettings": { "path": "/vmess-httpup" } }
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10005,
+      "protocol": "trojan",
+      "settings": { "clients": [] },
+      "streamSettings": { "network": "ws", "wsSettings": { "path": "/trojan" } }
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10006,
+      "protocol": "trojan",
+      "settings": { "clients": [] },
+      "streamSettings": { "network": "httpupgrade", "httpupgradeSettings": { "path": "/trojan-httpup" } }
+    }
+  ],
+  "outbounds": [
+    { "protocol": "freedom", "tag": "direct" }
+  ]
+}
